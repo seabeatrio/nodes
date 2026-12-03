@@ -1,0 +1,24 @@
+name: blind_server
+description: Minimal "Blind Relay" sync backend — stores opaque blobs, never reads them (agents.md §4.1).
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  dart_frog: ^1.1.0
+  # Builds the default database file path from the process working dir.
+  path: ^1.9.1
+  # Server-side storage: plain SQLite file (sync_data.db). The relay only
+  # writes/reads opaque blobs, so a dumb key-value-ish table is enough.
+  # Pinned to 2.x ON PURPOSE: 3.x ships SQLite as a build hook (native
+  # assets), which `dart compile exe` / the generated Dockerfile reject.
+  # 2.x loads the system libsqlite3 via plain FFI — the classic, AOT-safe
+  # server setup (see the loader override in lib/db.dart).
+  sqlite3: ^2.9.4
+
+dev_dependencies:
+  dart_frog_lint: ^0.1.0
+  mocktail: ^1.0.0
+  test: ^1.0.0

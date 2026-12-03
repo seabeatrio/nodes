@@ -1,0 +1,38 @@
+name: task_app
+description: Knowledge management app demo — notes, tasks, flashcards.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Local persistence (agents.md 3.2: SQLite for indexing/search).
+  sqflite: ^2.3.3
+  # CRDT layer (sync-ready). Owner decision (24.11.2026): the pub.dev
+  # `loro` package is a WIP placeholder (0.0.0 — no API, repo deleted) and
+  # official Loro has no Dart binding yet, so we use dart_crdt — the same
+  # document + binary-update-blob model in pure Dart. crdt_manager.dart is
+  # the single seam to swap in official Loro bindings when they ship.
+  dart_crdt: ^0.4.0
+  sqflite_common_ffi: ^2.4.7
+  sqflite_common_ffi_web: ^1.2.2
+  path_provider: ^2.1.6
+  # Blind-relay transport (agents.md 4.1): plain HTTP client for the two
+  # sync endpoints (POST/GET /sync/<userId>).
+  http: ^1.1.0
+  # E2EE (agents.md 3.4): AES-256-GCM for the CRDT blobs before they leave
+  # the device. Key/IV/Encrypter helpers live in sync_service.dart.
+  encrypt: ^5.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # Real SQLite for widget tests on the host (sqflite's platform plugin does
+  # not exist in the test environment). The test overrides the global
+  # databaseFactory with the FFI implementation.
+flutter:
+  uses-material-design: true
